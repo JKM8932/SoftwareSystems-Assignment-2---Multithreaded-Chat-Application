@@ -1,4 +1,3 @@
-
 // libraries needed for various functions
 // use man page for details
 #include <sys/types.h>  // data types like size_t, socklen_t
@@ -11,7 +10,6 @@
 
 #define BUFFER_SIZE 1024
 #define SERVER_PORT 1400
-#define IPV4IPLEN   16                                  // IP can be 255.255.255.255, which is 15 characters, but theres always a null terminator \0
 
 int set_socket_addr(struct sockaddr_in *addr, const char *ip, int port)
 {

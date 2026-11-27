@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include "udp.h"
 
@@ -8,7 +7,7 @@ gcc chat_client.c -o chat_client -> compile to an executable
 ./chat_client -> execute, usually done after the server is set up to start listening
 */
 
-#define CLIENT_PORT 5000
+#define CLIENT_PORT 10000
 
 // client code
 int main(int argc, char *argv[])
@@ -37,16 +36,14 @@ int main(int argc, char *argv[])
     // Storage for request and response messages
     char client_request[BUFFER_SIZE], server_response[BUFFER_SIZE];
 
-    // Used to be demo, now for test.sh code. If default ran, will use demo (else)
-    if (argc > 1) strcpy(client_request, argv[1]);
-    else strcpy(client_request, "Dummy Request");
+    // Demo code (remove later)
+    strcpy(client_request, "Dummy Request");
 
     // This function writes to the server (sends request)
     // through the socket at sd.
     // (See details of the function in udp.h)
     rc = udp_socket_write(sd, &server_addr, client_request, BUFFER_SIZE);
 
-    // Prepare to listen for server response after writing to it
     if (rc > 0)
     {
         // This function reads the response from the server

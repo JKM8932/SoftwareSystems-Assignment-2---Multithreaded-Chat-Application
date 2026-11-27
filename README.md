@@ -1,25 +1,30 @@
-## Changelog
+# Software Systems – Assignment 2: UDP Chat
 
-### Client IP address in server response
-- The server now converts the client's address (`client_address.sin_addr`) to a
-  readable string with `inet_ntop()` and includes the client's IP in its reply.
+A simple UDP client/server pair written in C. The client sends a message to the
+server, and the server replies with information about the message and the client
+that sent it.
 
-### Client port numbers
-- Changed the client's port (`CLIENT_PORT`) to several different values and ran
-  the client with each, to confirm the server replies correctly to whichever port
-  the request came from.
+## Files
 
-### Upper / lower / mixed case classification
-- The server checks each character of `client_request` with `isupper()` /
-  `islower()` (from `<ctype.h>`) and reports in `server_response` whether the
-  message is in **upper case**, **lower case**, **mixed case**, or contains
-  **no letters** (special characters only).
-- Non-letter characters such as spaces, digits and punctuation are ignored when
-  classifying.
+| File | Description |
+|------|-------------|
+| `chat_server.c` | UDP server: listens on port `SERVER_PORT` (1400) and replies to each request |
+| `chat_client.c` | UDP client: binds to `CLIENT_PORT`, sends a request to the server and prints the response |
+| `udp.h` | Helper functions for opening sockets, filling in addresses, and reading/writing over UDP |
+| `test.sh` | Script that compiles, starts the server, runs the client against a set of test inputs, then stops the server |
 
-### Automated test script (`test.sh`)
-- Compiles both programs, starts the server in the background and records its PID.
-- Runs the client once for each input in the `tests` list.
-- Kills the server automatically when the script finishes (or is interrupted),
-  so no stray server is left holding the port.
-- Server output is saved to `server.log`.
+## Building and running
+
+```bash
+gcc chat_server.c -o chat_server
+gcc chat_client.c -o chat_client
+
+./chat_server &    # run the server in the background (prints its PID)
+./chat_client      # send a request and print the server's response
+kill <PID>         # stop the server
+```
+
+Or run everything automatically:
+
+```bash
+./test.sh

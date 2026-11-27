@@ -1,8 +1,6 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include "udp.h"
-#include <ctype.h>
 // ctype.h is a library that classifies/modies char type variables
 
 /*
@@ -35,7 +33,6 @@ int main(int argc, char *argv[])
 
         // Variable to store incoming client's IP address and port
         struct sockaddr_in client_address;
-        char client_ip[IPV4IPLEN];
     
         // This function reads incoming client request from
         // the socket at sd.
@@ -43,36 +40,13 @@ int main(int argc, char *argv[])
         int rc = udp_socket_read(sd, &client_address, client_request, BUFFER_SIZE);
 
         // Successfully received an incoming request
-        // Prepare to write back after saving the client's request
         if (rc > 0)
         {
-            // in case client sends a non-null-terminated-string (or one that exceeds buffer_size)
-            client_request[(rc < BUFFER_SIZE) ? rc : BUFFER_SIZE - 1] = '\0';
+            // Demo code (remove later)
+            strcpy(server_response, "Hi, the server has received: ");
+            strcat(server_response, client_request);
+            strcat(server_response, "\n");
 
-            // Extract IP address of the client to client_ip
-            inet_ntop(AF_INET, &client_address.sin_addr, client_ip, sizeof client_ip);
-
-            int notlower = -1, notupper = -1;
-            for (int i = 0; client_request[i] != '\0'; i++)
-            {
-                if (isupper(client_request[i])) notlower = 1;
-                else if (islower(client_request[i])) notupper = 1;
-            }
-
-            if (notlower == 1 && notupper == 1){
-                snprintf(server_response, sizeof(server_response), "Hi, the server has received: %s in mixed case, and the client IP is: %s.\n", client_request, client_ip);
-            }
-            else if (notlower == 1){
-                snprintf(server_response, sizeof(server_response), "Hi, the server has received: %s in upper case, and the client IP is: %s.\n", client_request, client_ip);
-            }
-            else if (notupper == 1){
-                snprintf(server_response, sizeof(server_response), "Hi, the server has received: %s in lower case, and the client IP is: %s.\n", client_request, client_ip);
-            }
-            else{
-                snprintf(server_response, sizeof(server_response), "Hi, the server has received: %s in special characters, and the client IP is: %s.\n", client_request, client_ip);
-            }
-
-        
             // This function writes back to the incoming client,
             // whose address is now available in client_address, 
             // through the socket at sd.
