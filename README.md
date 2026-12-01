@@ -11,7 +11,6 @@ that sent it.
 | `chat_server.c` | UDP server: listens on port `SERVER_PORT` (1400) and replies to each request |
 | `chat_client.c` | UDP client: binds to `CLIENT_PORT`, sends a request to the server and prints the response |
 | `udp.h` | Helper functions for opening sockets, filling in addresses, and reading/writing over UDP |
-| `test.sh` | Script that compiles, starts the server, runs the client against a set of test inputs, then stops the server |
 
 ## Building and running
 
@@ -23,8 +22,3 @@ gcc chat_client.c -o chat_client
 ./chat_client      # send a request and print the server's response
 kill <PID>         # stop the server
 ```
-
-Or run everything automatically:
-
-```bash
-./test.sh
